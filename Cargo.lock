@@ -1116,6 +1116,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "sovereign-telemetry",
  "tempfile",
  "thiserror 1.0.69",
  "tokio",
@@ -1576,6 +1577,17 @@ checksum = "c3d1e2c7f27f8d4cb10542a02c49005dbd6e93095799d6f3be745fae9f8fedd4"
 dependencies = [
  "libc",
  "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "sovereign-telemetry"
+version = "0.1.0"
+dependencies = [
+ "parking_lot",
+ "rusqlite",
+ "serde",
+ "serde_json",
+ "thiserror 1.0.69",
 ]
 
 [[package]]

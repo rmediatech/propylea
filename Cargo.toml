@@ -42,6 +42,7 @@ ipnet = "2.10"
 rusqlite = { version = "0.31", features = ["bundled"] }
 sha2 = "0.10"
 phylax = { path = "../phylax", default-features = false, features = ["abuse-reporting"] }
+sovereign-telemetry = { path = "../sovereign-telemetry" }
 hippodrome = { version = "0.1.1", git = "https://github.com/rmediatech/hippodrome.git", optional = true }
 
 [features]

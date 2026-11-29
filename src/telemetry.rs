@@ -57,11 +57,12 @@ pub struct TelemetryFilter {
     pub limit: usize,
 }
 
-/// Lock-free thread-safe in-memory ring buffer
+/// Lock-free thread-safe in-memory ring buffer + optional unified Sovereign Telemetry SST
 #[derive(Clone)]
 pub struct TelemetryRingBuffer {
     max_capacity: usize,
     records: Arc<RwLock<VecDeque<TelemetryRecord>>>,
+    sst: Option<Arc<sovereign_telemetry::TelemetryEngine>>,
 }
 
 impl Default for TelemetryRingBuffer {
@@ -72,14 +73,72 @@ impl Default for TelemetryRingBuffer {
 
 impl TelemetryRingBuffer {
     pub fn new(capacity: usize) -> Self {
+        let sst = std::env::var("SOVEREIGN_TELEMETRY_DB").ok().and_then(|db| {
+            let ndjson = std::env::var("SOVEREIGN_TELEMETRY_NDJSON").ok().map(std::path::PathBuf::from);
+            sovereign_telemetry::TelemetryEngine::open(db, ndjson, capacity).ok().map(Arc::new)
+        });
         Self {
             max_capacity: capacity,
             records: Arc::new(RwLock::new(VecDeque::with_capacity(capacity.min(1000)))),
+            sst,
         }
     }
 
-    /// Record a structured telemetry event into the ring buffer
+    pub fn with_sst(mut self, engine: Arc<sovereign_telemetry::TelemetryEngine>) -> Self {
+        self.sst = Some(engine);
+        self
+    }
+
+    /// Record a structured telemetry event into the ring buffer + unified SST
     pub fn record(&self, entry: TelemetryRecord) {
+        if let Some(ref sst) = self.sst {
+            let (sev, tier) = if entry.threat_trapped {
+                (
+                    sovereign_telemetry::Severity::SecurityAlert,
+                    sovereign_telemetry::RetentionTier::Forensic,
+                )
+            } else if entry.status >= 400 {
+                (
+                    sovereign_telemetry::Severity::Warn,
+                    sovereign_telemetry::RetentionTier::Forensic,
+                )
+            } else {
+                (
+                    sovereign_telemetry::Severity::Info,
+                    sovereign_telemetry::RetentionTier::Ephemeral,
+                )
+            };
+            let ua = entry.user_agent.as_deref().unwrap_or("unknown");
+            let os = sovereign_telemetry::classify_os(ua);
+            let cat = sovereign_telemetry::classify_asset(&entry.path);
+            let trace_id = format!("prop-{}-{}", entry.timestamp_ms, entry.client_ip);
+            let span_id = format!("sp-{}", entry.timestamp_ms);
+            let action = format!("{} {}", entry.method, entry.path);
+            let meta = serde_json::json!({
+                "ip": entry.client_ip,
+                "os": os,
+                "asset_category": cat,
+                "upstream": entry.upstream_target,
+                "threat_category": entry.threat_category,
+            })
+            .to_string();
+
+            let ev = sovereign_telemetry::TelemetryEvent::new(
+                "propylea",
+                if entry.threat_trapped { "waf::trap" } else { "ingress::http" },
+                "lin-node-1",
+                &trace_id,
+                &span_id,
+                &action,
+                sev,
+                tier,
+            )
+            .with_actor(&entry.client_ip)
+            .with_timing(Some(entry.status), entry.duration_us * 1000)
+            .with_metadata(&meta);
+            sst.record(ev);
+        }
+
         let mut buffer = self.records.write();
         if buffer.len() >= self.max_capacity {
             buffer.pop_front();
