@@ -45,6 +45,8 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Checkout sovereign-telemetry dependency
+        run: "[ -d ../sovereign-telemetry ] || git clone --depth 1 https://github.com/rmediatech/sovereign-telemetry.git ../sovereign-telemetry"
       - name: Clone phylax dependency
         run: git clone --depth 1 https://github.com/rmediatech/phylax.git ../phylax
 
