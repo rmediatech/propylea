@@ -441,6 +441,23 @@ $ aletheia scan target/release/propylea
 
 ---
 
+## 🛡️ Deployment Topologies, Custom WAF Chaining & Security Boundaries
+
+`propylea` ships with [`phylax`](https://github.com/rmediatech/phylax) statically compiled in as its default L7 perimeter shield (`enable_defense = true`). Because operators running mixed infrastructure often ask how to integrate third-party WAFs, SIEMs, or existing edge proxies, here are the exact supported boundaries:
+
+### What You Can Do Out of the Box
+1. **Use Propylea + Phylax + External SIEM/Alerts (Default):** Keep `enable_defense = true` and forward alerts to Slack, Discord, or any SIEM via `webhook_url` or RFC 5424 `syslog_cef = true` in `[security]`.
+2. **Chain Your Own WAF *Behind* Propylea (`Client → Propylea → Your WAF → App`):** Set `enable_defense = false` in `[security]` and point `upstream = "127.0.0.1:<waf_port>"` in `[[routes]]`. Propylea terminates TLS and proxies cleanly to your defense layer.
+3. **Chain Your Own WAF *In Front* of Propylea (`Client → Your WAF → Propylea → App`):** Supported when **you** configure two operator invariants:
+   - Your front proxy **must connect to `https_bind` over HTTPS** (e.g., `127.0.0.1:8443` with a local/self-signed PEM cert). `http_bind` is strictly an `HTTP → HTTPS` redirector, not a plaintext proxy listener.
+   - Add your front proxy's IP/CIDR (e.g., `127.0.0.1/32`) to `trusted_cidrs` if any Propylea rate-limiting or inspection remains active, so Propylea does not quarantine your front proxy's IP.
+
+### What Propylea Does NOT Do (And Why)
+- **No Hot-Swappable Runtime WAF Plugins:** `phylax` is statically linked into `propylea` for zero-dependency Musl execution and `<15ns` inspection latency; there is no dynamic `.so`/FFI plugin loader for swapping third-party inline WAFs inside the binary.
+- **No Plaintext (`0.0.0.0`) Proxy Ingress Mode:** Allowing unencrypted HTTP proxy ingress across interfaces or hosts introduces plaintext sniffing risk and allows attackers to bypass an upstream front WAF directly. Keeping `https_bind` encrypted by default eliminates accidental plaintext exposure.
+
+---
+
 ## 📄 License
 
 Dual-licensed under either:
