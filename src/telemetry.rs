@@ -4,7 +4,7 @@
 
 use parking_lot::RwLock;
 use serde::{Deserialize, Serialize};
-use std::collections::VecDeque;
+use sovereign_ring::RingBuffer;
 use std::sync::Arc;
 use std::time::{Instant, SystemTime, UNIX_EPOCH};
 
@@ -60,8 +60,7 @@ pub struct TelemetryFilter {
 /// Lock-free thread-safe in-memory ring buffer + optional unified Sovereign Telemetry SST
 #[derive(Clone)]
 pub struct TelemetryRingBuffer {
-    max_capacity: usize,
-    records: Arc<RwLock<VecDeque<TelemetryRecord>>>,
+    records: Arc<RwLock<RingBuffer<TelemetryRecord>>>,
     sst: Option<Arc<sovereign_telemetry::TelemetryEngine>>,
 }
 
@@ -78,8 +77,7 @@ impl TelemetryRingBuffer {
             sovereign_telemetry::TelemetryEngine::open(db, ndjson, capacity).ok().map(Arc::new)
         });
         Self {
-            max_capacity: capacity,
-            records: Arc::new(RwLock::new(VecDeque::with_capacity(capacity.min(1000)))),
+            records: Arc::new(RwLock::new(RingBuffer::new(capacity))),
             sst,
         }
     }
@@ -140,10 +138,7 @@ impl TelemetryRingBuffer {
         }
 
         let mut buffer = self.records.write();
-        if buffer.len() >= self.max_capacity {
-            buffer.pop_front();
-        }
-        buffer.push_back(entry);
+        buffer.push(entry);
     }
 
     /// Query historical events matching a filter
@@ -152,8 +147,7 @@ impl TelemetryRingBuffer {
         let limit = if filter.limit == 0 { 50 } else { filter.limit };
 
         buffer
-            .iter()
-            .rev()
+            .iter_rev()
             .filter(|r| {
                 if filter.threats_only && !r.threat_trapped {
                     return false;
