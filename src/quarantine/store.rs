@@ -58,10 +58,10 @@ impl QuarantineStore {
                 | OpenFlags::SQLITE_OPEN_CREATE
                 | OpenFlags::SQLITE_OPEN_NO_MUTEX,
         )?;
-        conn.busy_timeout(std::time::Duration::from_millis(5000))?;
-        conn.execute_batch(
-            "PRAGMA journal_mode = WAL; PRAGMA synchronous = NORMAL; PRAGMA foreign_keys = ON; PRAGMA temp_store = MEMORY;",
-        )?;
+        if let Err(sovereign_wal::WalError::Sql(e)) = sovereign_wal::harden_connection(&conn, sovereign_wal::DEFAULT_BUSY_TIMEOUT_MS) {
+            return Err(e.into());
+        }
+        conn.execute_batch("PRAGMA temp_store = MEMORY;")?;
         let store = Self {
             path: p,
             conn: Mutex::new(conn),

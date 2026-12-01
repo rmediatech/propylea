@@ -1041,6 +1041,7 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "sovereign-sanitize",
  "subtle",
  "thiserror 1.0.69",
  "tokio",
@@ -1116,7 +1117,9 @@ dependencies = [
  "serde",
  "serde_json",
  "sha2",
+ "sovereign-sanitize",
  "sovereign-telemetry",
+ "sovereign-wal",
  "tempfile",
  "thiserror 1.0.69",
  "tokio",
@@ -1580,6 +1583,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "sovereign-sanitize"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "sovereign-telemetry",
+ "thiserror 1.0.69",
+]
+
+[[package]]
 name = "sovereign-telemetry"
 version = "0.1.0"
 dependencies = [
@@ -1587,6 +1599,16 @@ dependencies = [
  "rusqlite",
  "serde",
  "serde_json",
+ "thiserror 1.0.69",
+]
+
+[[package]]
+name = "sovereign-wal"
+version = "0.1.0"
+dependencies = [
+ "clap",
+ "rusqlite",
+ "sovereign-telemetry",
  "thiserror 1.0.69",
 ]
 

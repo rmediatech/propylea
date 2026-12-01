@@ -18,63 +18,8 @@ pub const MAX_HOSTNAME_BYTES: usize = 253;
 /// Scrubs ANSI CSI (`\x1b[...`), OSC (`\x1b]...`), raw ESC (`\x1b`), and unprintable
 /// ASCII control characters (`< 0x20` and `0x7f`) from untrusted strings, enforcing `max_bytes`.
 pub fn scrub_ansi_and_control(input: &str, max_bytes: usize) -> String {
-    let mut out = String::with_capacity(input.len().min(max_bytes));
-    let mut chars = input.chars().peekable();
-
-    while let Some(ch) = chars.next() {
-        if out.len() >= max_bytes {
-            break;
-        }
-
-        if ch == '\x1b' {
-            match chars.peek().copied() {
-                Some('[') => {
-                    // ANSI CSI sequence: \x1b[ followed by parameter bytes (0x30..=0x3f),
-                    // intermediate bytes (0x20..=0x2f), and final byte (0x40..=0x7e)
-                    let _ = chars.next();
-                    for c in chars.by_ref() {
-                        if ('\x40'..='\x7e').contains(&c) {
-                            break;
-                        }
-                    }
-                }
-                Some(']') => {
-                    // ANSI OSC sequence: \x1b] ... terminated by BEL (\x07) or ST (\x1b\\)
-                    let _ = chars.next();
-                    while let Some(c) = chars.next() {
-                        if c == '\x07' {
-                            break;
-                        }
-                        if c == '\x1b' && chars.peek() == Some(&'\\') {
-                            let _ = chars.next();
-                            break;
-                        }
-                    }
-                }
-                Some(_) => {
-                    // Two-character escape sequence
-                    let _ = chars.next();
-                }
-                None => {}
-            }
-            continue;
-        }
-
-        // Strip C0 control characters (0x00..=0x1f), DEL (0x7f), and C1 control block (0x80..=0x9f)
-        if ch.is_control() {
-            if ch == '\t' {
-                out.push(' ');
-            }
-            continue;
-        }
-
-        if out.len() + ch.len_utf8() > max_bytes {
-            break;
-        }
-        out.push(ch);
-    }
-
-    out
+    let no_crlf = input.replace(['\r', '\n'], "");
+    sovereign_sanitize::scrub_ansi_bounded(&no_crlf, false, max_bytes)
 }
 
 /// Sanitizes an HTTP Host header or SNI hostname:
