@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Memory%20Footprint-%3C%2015%20MB-blue.svg" alt="Memory" />
   <img src="https://img.shields.io/badge/Decoy%20Trap-%3C%2015%20ns-yellow.svg" alt="Decoy Trap" />
   <a href="https://github.com/rmediatech/propylea/releases/tag/v0.9.0"><img src="https://img.shields.io/badge/Release-v0.9.0-green.svg" alt="Release" /></a>
-  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows%20%7C%20macOS-blue.svg" alt="Platform: Linux | Windows | macOS" />
+  <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-blue.svg" alt="Platform: Linux | Windows" />
   <img src="https://img.shields.io/badge/Arch-x86__64%20%7C%20aarch64-blueviolet.svg" alt="Arch: x86_64 | aarch64" />
   <img src="https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blueviolet.svg" alt="License" />
 </p>
@@ -220,8 +220,8 @@ Single standalone binaries compiled with zero cloud tracking and zero external d
 | **Linux (glibc)** | `x86_64` | `x86_64-unknown-linux-gnu` | [**`propylea-v0.9.0-...-gnu.tar.gz`**](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-x86_64-unknown-linux-gnu.tar.gz) | [`.asc`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-x86_64-unknown-linux-gnu.tar.gz.asc) | [`.sha256`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-x86_64-unknown-linux-gnu.tar.gz.sha256) |
 | **Linux (ARM64)** | `aarch64` | `aarch64-unknown-linux-gnu` | [**`propylea-v0.9.0-...-aarch64.tar.gz`**](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-aarch64-unknown-linux-gnu.tar.gz) | [`.asc`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-aarch64-unknown-linux-gnu.tar.gz.asc) | [`.sha256`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-aarch64-unknown-linux-gnu.tar.gz.sha256) |
 | **Windows** | `x86_64` | `x86_64-pc-windows-msvc` | [**`propylea-v0.9.0-...-windows.zip`**](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-x86_64-pc-windows-msvc.zip) | [`.asc`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-x86_64-pc-windows-msvc.zip.asc) | [`.sha256`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-x86_64-pc-windows-msvc.zip.sha256) |
-| **macOS (Apple Silicon)** | `aarch64` (M1–M4) | `aarch64-apple-darwin` | [**`propylea-v0.9.0-...-darwin-arm64.tar.gz`**](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-aarch64-apple-darwin.tar.gz) | [`.asc`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-aarch64-apple-darwin.tar.gz.asc) | [`.sha256`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-aarch64-apple-darwin.tar.gz.sha256) |
-| **macOS (Intel)** | `x86_64` | `x86_64-apple-darwin` | [**`propylea-v0.9.0-...-darwin-x64.tar.gz`**](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-x86_64-apple-darwin.tar.gz) | [`.asc`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-x86_64-apple-darwin.tar.gz.asc) | [`.sha256`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/propylea-v0.9.0-x86_64-apple-darwin.tar.gz.sha256) |
+
+> **Platform Scope:** Pre-compiled binaries are provided for **Linux** and **Windows** only. **No pre-compiled macOS / OS X binaries exist** (build from source with `cargo build --release`).
 
 > 🔑 **Cryptographic Provenance Verification (`SOVEREIGN-SIGN-01`)**:  
 > All release archives and [`SHA256SUMS`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/SHA256SUMS) manifests are cryptographically signed using the sovereign release key (`Rick Walker <rick@rmediatech.com>`, Key ID: `4E428019A109578B`).  
