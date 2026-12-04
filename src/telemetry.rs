@@ -73,8 +73,12 @@ impl Default for TelemetryRingBuffer {
 impl TelemetryRingBuffer {
     pub fn new(capacity: usize) -> Self {
         let sst = std::env::var("SOVEREIGN_TELEMETRY_DB").ok().and_then(|db| {
-            let ndjson = std::env::var("SOVEREIGN_TELEMETRY_NDJSON").ok().map(std::path::PathBuf::from);
-            sovereign_telemetry::TelemetryEngine::open(db, ndjson, capacity).ok().map(Arc::new)
+            let ndjson = std::env::var("SOVEREIGN_TELEMETRY_NDJSON")
+                .ok()
+                .map(std::path::PathBuf::from);
+            sovereign_telemetry::TelemetryEngine::open(db, ndjson, capacity)
+                .ok()
+                .map(Arc::new)
         });
         Self {
             records: Arc::new(RwLock::new(RingBuffer::new(capacity))),
@@ -123,7 +127,11 @@ impl TelemetryRingBuffer {
 
             let ev = sovereign_telemetry::TelemetryEvent::new(
                 "propylea",
-                if entry.threat_trapped { "waf::trap" } else { "ingress::http" },
+                if entry.threat_trapped {
+                    "waf::trap"
+                } else {
+                    "ingress::http"
+                },
                 "lin-node-1",
                 &trace_id,
                 &span_id,

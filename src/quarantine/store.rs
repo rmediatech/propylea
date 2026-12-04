@@ -58,7 +58,9 @@ impl QuarantineStore {
                 | OpenFlags::SQLITE_OPEN_CREATE
                 | OpenFlags::SQLITE_OPEN_NO_MUTEX,
         )?;
-        if let Err(sovereign_wal::WalError::Sql(e)) = sovereign_wal::harden_connection(&conn, sovereign_wal::DEFAULT_BUSY_TIMEOUT_MS) {
+        if let Err(sovereign_wal::WalError::Sql(e)) =
+            sovereign_wal::harden_connection(&conn, sovereign_wal::DEFAULT_BUSY_TIMEOUT_MS)
+        {
             return Err(e.into());
         }
         conn.execute_batch("PRAGMA temp_store = MEMORY;")?;
