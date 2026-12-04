@@ -23,6 +23,12 @@ jobs:
       - name: Checkout sovereign-telemetry dependency
         shell: bash
         run: "[ -d ../sovereign-telemetry ] || git clone --depth 1 https://github.com/rmediatech/sovereign-telemetry.git ../sovereign-telemetry"
+      - name: Checkout sovereign-sanitize, sovereign-wal, and sovereign-ring dependencies
+        shell: bash
+        run: |
+          [ -d ../sovereign-sanitize ] || git clone --depth 1 https://github.com/rmediatech/sovereign-sanitize.git ../sovereign-sanitize
+          [ -d ../sovereign-wal ] || git clone --depth 1 https://github.com/rmediatech/sovereign-wal.git ../sovereign-wal
+          [ -d ../sovereign-ring ] || git clone --depth 1 https://github.com/rmediatech/sovereign-ring.git ../sovereign-ring
       - name: Clone phylax dependency
         run: git clone --depth 1 https://github.com/rmediatech/phylax.git ../phylax
 

@@ -4,6 +4,16 @@ All notable changes, architectural milestones, and security invariants for **Pro
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-04 (WAF Chaining, Public Dependency Parity, Windows Cross-Build & Quickstart Fix)
+
+### 🌟 Added & Fortified
+* **`[Onboarding & Provenance]` Direct Binary Quickstart, SAN TLS Guidance & Public Crate Parity**:
+  - *Root Cause Dissection*: Outside operators cloning `propylea` hit missing private sibling path crates (`sovereign-sanitize`, `sovereign-wal`, `sovereign-ring`), `README.md` only documented `cargo build` without pre-compiled binary steps, and local self-signed `openssl` certs without a `SubjectAltName` extension failed `rustls` SNI registration.
+  - *Resolution*: Published `sovereign-sanitize`, `sovereign-wal`, and `sovereign-ring` publicly, wired them into `.github/workflows/ci.yml`, ran `cargo fmt` + `cargo clippy --all-targets -- -D warnings`, updated `README.md` with direct binary install + `-addext "subjectAltName=DNS:localhost"`, and shipped GPG-signed `propylea-0.9.0-x86_64-pc-windows-gnu.exe`.
+  - *Empirical Verification*: Verified live on `citadel-vm1` (`HTTPS GET /` → `200`, SQLi `/?id=1' OR 1=1--` → `403`, `/.env` Synthetic Mirage decoy → `200`).
+
+---
+
 ## [0.7.0] - 2026-11-10 (JA4 & JA4H TLS/HTTP Fingerprint Engine & Deconstructed Modular Architecture)
 
 ### 🌟 Added & Re-Engineered from Ground Floor
