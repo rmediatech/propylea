@@ -231,7 +231,16 @@ Single standalone binaries compiled with zero cloud tracking and zero external d
 
 ## 🚀 60-Second Quickstart
 
-### 1. Build Propylea (Linux, macOS, Windows)
+### 1. Option A — Direct Pre-Compiled Binary (Fastest, Zero Rust Required)
+
+```bash
+# Linux (x86_64 Static Musl)
+curl -fsSL https://rmediatech.com/bin/propylea -o propylea
+chmod +x propylea
+sudo mv propylea /usr/local/bin/
+```
+
+### 1. Option B — Build from Source (Linux, macOS, Windows)
 
 ```bash
 # Clone the repository
@@ -246,6 +255,12 @@ cargo build --release
 
 # Cross-compile Windows binary from Linux
 cargo build --release --target x86_64-pc-windows-gnu
+```
+
+*(Tip for local testing without Let's Encrypt certs — `propylea` requires a `SubjectAltName` on TLS certs:)*
+```bash
+openssl req -x509 -newkey rsa:2048 -keyout key.pem -out cert.pem -days 30 -nodes \
+  -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost"
 ```
 
 ### 2. Configure Your Routes
