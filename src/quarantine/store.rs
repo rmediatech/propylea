@@ -125,15 +125,15 @@ impl QuarantineStore {
                 rec.trigger_ip,
                 rec.infraction_type,
                 rec.infraction_count,
-                rec.quarantined_at,
-                rec.expires_at,
+                rec.quarantined_at as i64,
+                rec.expires_at as i64,
                 rec.user_agent,
                 if rec.active { 1 } else { 0 }
             ],
         )?;
         tx.execute(
             "INSERT INTO quarantine_audit_log (cidr, event_type, event_ts, details) VALUES (?1, 'quarantined', ?2, ?3);",
-            params![rec.cidr, rec.quarantined_at, format!("Trigger IP: {}, Infraction: {}", rec.trigger_ip, rec.infraction_type)],
+            params![rec.cidr, rec.quarantined_at as i64, format!("Trigger IP: {}, Infraction: {}", rec.trigger_ip, rec.infraction_type)],
         )?;
         tx.commit()?;
         Ok(())
@@ -183,7 +183,7 @@ impl QuarantineStore {
             )?;
             tx.execute(
                 "INSERT INTO quarantine_audit_log (cidr, event_type, event_ts, details) VALUES (?1, 'unbanned', ?2, ?3);",
-                params![cidr, now_ms, details],
+                params![cidr, now_ms as i64, details],
             )?;
         }
         tx.commit()?;
@@ -213,7 +213,7 @@ impl QuarantineStore {
         for cidr in active_cidrs {
             tx.execute(
                 "INSERT INTO quarantine_audit_log (cidr, event_type, event_ts, details) VALUES (?1, 'unbanned_all', ?2, ?3);",
-                params![cidr, now_ms, details],
+                params![cidr, now_ms as i64, details],
             )?;
         }
         tx.commit()?;
@@ -231,7 +231,7 @@ impl QuarantineStore {
              FROM quarantined_subnets WHERE active = 1 AND expires_at > ?1 ORDER BY quarantined_at DESC;",
         )?;
         let records = stmt
-            .query_map(params![now_ms], map_quarantine_row)?
+            .query_map(params![now_ms as i64], map_quarantine_row)?
             .filter_map(|r| r.ok())
             .collect();
         Ok(records)
@@ -268,7 +268,7 @@ impl QuarantineStore {
                     id: r.get(0)?,
                     cidr: r.get(1)?,
                     event_type: r.get(2)?,
-                    event_ts: r.get(3)?,
+                    event_ts: r.get::<_, i64>(3)?.max(0) as u64,
                     details: r.get(4)?,
                 })
             })?
@@ -285,8 +285,8 @@ fn map_quarantine_row(row: &rusqlite::Row<'_>) -> rusqlite::Result<QuarantineRec
         trigger_ip: row.get(2)?,
         infraction_type: row.get(3)?,
         infraction_count: row.get(4)?,
-        quarantined_at: row.get(5)?,
-        expires_at: row.get(6)?,
+        quarantined_at: row.get::<_, i64>(5)?.max(0) as u64,
+        expires_at: row.get::<_, i64>(6)?.max(0) as u64,
         user_agent: row.get(7)?,
         active: row.get::<_, i32>(8)? == 1,
     })

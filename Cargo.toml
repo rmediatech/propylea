@@ -39,7 +39,7 @@ futures-util = "0.3"
 parking_lot = "0.12"
 libc = "0.2"
 ipnet = "2.10"
-rusqlite = { version = "0.31", features = ["bundled"] }
+rusqlite = { version = "0.43", features = ["bundled"] }
 sha2 = "0.10"
 phylax = { path = "../phylax", default-features = false, features = ["abuse-reporting"] }
 sovereign-sanitize = { path = "../sovereign-sanitize" }
