@@ -438,7 +438,7 @@ $ cargo clippy --all-targets --all-features -- -D warnings
 $ cargo fmt -- --check
 
 # Verify cryptographic release provenance
-$ aletheia scan target/release/propylea
+$ gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing
 ```
 
 ---
