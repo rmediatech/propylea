@@ -3,7 +3,7 @@
 //! Crate: `propylea`
 //! Sovereign Release Standard: `SOVEREIGN-SIGN-01`
 //! Master Signing Key: `4E428019A109578B`
-//! Author: Rick Walker <rick@rmediatech.com>
+//! Author: RMediaTech LLC <rick@rmediatech.com>
 
 use sha2::{Digest, Sha256};
 use std::hint::black_box;

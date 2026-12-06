@@ -223,7 +223,7 @@ Single standalone binaries compiled with zero cloud tracking and zero external d
 > **Platform Scope:** Pre-compiled binaries are provided for **Linux** and **Windows** only. **No pre-compiled macOS / OS X binaries exist** (build from source with `cargo build --release`).
 
 > 🔑 **Cryptographic Provenance Verification (`SOVEREIGN-SIGN-01`)**:  
-> All release archives and [`SHA256SUMS`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/SHA256SUMS) manifests are cryptographically signed using the sovereign release key (`Rick Walker <rick@rmediatech.com>`, Key ID: `4E428019A109578B`).  
+> All release archives and [`SHA256SUMS`](https://github.com/rmediatech/propylea/releases/download/v0.9.0/SHA256SUMS) manifests are cryptographically signed using the sovereign release key (`RMediaTech LLC <rick@rmediatech.com>`, Key ID: `4E428019A109578B`).  
 > Verify provenance: `curl -sSL https://raw.githubusercontent.com/rmediatech/propylea/main/SOVEREIGN_RELEASE_KEY.asc | gpg --import && gpg --verify SHA256SUMS.asc SHA256SUMS`
 
 ---
