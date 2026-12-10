@@ -23,12 +23,12 @@ use tokio::net::TcpListener;
 async fn test_fleet_deception_mesh_sync_bidirectional_tcp_and_xdp_shield() {
     let sec_node1 = SecurityConfig {
         enable_defense: true,
-        trusted_cidrs: vec!["198.74.57.89/32".to_string()],
+        trusted_cidrs: vec!["203.0.113.20/32".to_string()],
         ..Default::default()
     };
     let sec_node2 = SecurityConfig {
         enable_defense: true,
-        trusted_cidrs: vec!["173.255.227.159/32".to_string()],
+        trusted_cidrs: vec!["203.0.113.10/32".to_string()],
         ..Default::default()
     };
 
@@ -76,7 +76,7 @@ async fn test_fleet_deception_mesh_sync_bidirectional_tcp_and_xdp_shield() {
 
     // 3. Synchronize Node 1 <-> Node 2 over TCP via MeshSyncEngine
     let secret = b"sovereign-fleet-mesh-hmac-secret-2026";
-    let mesh_node1 = MeshSyncEngine::new("node-1-lin", secret.as_slice(), defense_node1.clone());
+    let mesh_node1 = MeshSyncEngine::new("edge-node-1", secret.as_slice(), defense_node1.clone());
     let mesh_node2 = MeshSyncEngine::new("node-2-edge", secret.as_slice(), defense_node2.clone());
 
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
@@ -120,7 +120,7 @@ async fn test_fleet_deception_mesh_sync_bidirectional_tcp_and_xdp_shield() {
 fn test_mesh_sync_adversarial_hmac_forgery_replay_and_trusted_cidr_immunity() {
     let sec = SecurityConfig {
         enable_defense: true,
-        trusted_cidrs: vec!["173.255.227.159/32".to_string()],
+        trusted_cidrs: vec!["203.0.113.10/32".to_string()],
         ..Default::default()
     };
     let defense = Arc::new(EdgeDefense::new(&sec));
@@ -140,7 +140,7 @@ fn test_mesh_sync_adversarial_hmac_forgery_replay_and_trusted_cidr_immunity() {
     defense
         .pipeline()
         .quarantine()
-        .add_ban("173.255.227.159/32".parse().unwrap(), now_ms + 300_000);
+        .add_ban("203.0.113.10/32".parse().unwrap(), now_ms + 300_000);
 
     let env = engine.export_envelope(now_ms).unwrap();
 
@@ -163,11 +163,11 @@ fn test_mesh_sync_adversarial_hmac_forgery_replay_and_trusted_cidr_immunity() {
     let target_engine = MeshSyncEngine::new("node-2", secret.as_slice(), target_defense.clone());
     let report = target_engine.ingest_envelope(&env, now_ms + 500).unwrap();
     assert_eq!(report.bans_ingested, 1); // Only 198.51.100.0/24 ingested!
-    assert_eq!(report.bans_skipped_protected, 2); // 192.168.1.50 & 173.255.227.159 protected!
+    assert_eq!(report.bans_skipped_protected, 2); // 192.168.1.50 & 203.0.113.10 protected!
     assert!(!target_defense
         .pipeline()
         .quarantine()
-        .is_quarantined("173.255.227.159", now_ms + 1000));
+        .is_quarantined("203.0.113.10", now_ms + 1000));
 }
 
 #[test]

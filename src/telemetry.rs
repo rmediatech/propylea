@@ -132,7 +132,7 @@ impl TelemetryRingBuffer {
                 } else {
                     "ingress::http"
                 },
-                "lin-node-1",
+                "edge-node-1",
                 &trace_id,
                 &span_id,
                 &action,

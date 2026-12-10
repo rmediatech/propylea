@@ -3,7 +3,7 @@
 //! Implements Phase 3 of `SOVEREIGN-TRINITY-ULTIMATE-01`:
 //! 1. **Cross-Node Canary, Decoy Trap & CIDR Quarantine Synchronization**:
 //!    Synchronizes active `QuarantineRecord`s, `phylax::XdpWireShield` LPM bans, and promoted
-//!    `ThreatHarvester` zero-day decoy trap URIs across fleet nodes (Node 1 `lin`, Node 2, Outposts).
+//!    `ThreatHarvester` zero-day decoy trap URIs across fleet nodes (primary edge node, secondary nodes, outposts).
 //! 2. **Cryptographic HMAC-SHA256 Envelope Authentication & Anti-Replay Guard**:
 //!    Every `MeshSyncEnvelope` is signed over canonical payload bytes using RFC 2104 HMAC-SHA256
 //!    and verified in constant time with a strict $\pm 60\text{s}$ replay window.
