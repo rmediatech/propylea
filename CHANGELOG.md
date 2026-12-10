@@ -10,7 +10,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 * **`[Onboarding & Provenance]` Direct Binary Quickstart, SAN TLS Guidance & Public Crate Parity**:
   - *Root Cause Dissection*: Outside operators cloning `propylea` hit missing private sibling path crates (`sovereign-sanitize`, `sovereign-wal`, `sovereign-ring`), `README.md` only documented `cargo build` without pre-compiled binary steps, and local self-signed `openssl` certs without a `SubjectAltName` extension failed `rustls` SNI registration.
   - *Resolution*: Published `sovereign-sanitize`, `sovereign-wal`, and `sovereign-ring` publicly, wired them into `.github/workflows/ci.yml`, ran `cargo fmt` + `cargo clippy --all-targets -- -D warnings`, updated `README.md` with direct binary install + `-addext "subjectAltName=DNS:localhost"`, and shipped GPG-signed `propylea-0.9.0-x86_64-pc-windows-gnu.exe`.
-  - *Empirical Verification*: Verified live on `citadel-vm1` (`HTTPS GET /` → `200`, SQLi `/?id=1' OR 1=1--` → `403`, `/.env` Synthetic Mirage decoy → `200`).
+  - *Empirical Verification*: Verified live on staging Linux VM (`HTTPS GET /` → `200`, SQLi `/?id=1' OR 1=1--` → `403`, `/.env` Synthetic Mirage decoy → `200`).
 
 ---
 
@@ -51,7 +51,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 ### 🌟 Added & Fortified
 * **`[Mesh / State]` Fleet Deception & Quarantine Mesh Synchronization Engine (`src/mesh_sync.rs`) (`SOVEREIGN-TRINITY-ULTIMATE-01`)**:
-  - *Root Cause Dissection*: Multi-node sovereign clusters (Node 1 `lin`, Node 2, Outposts) operate independently at the edge; an attacker quarantined or discovering zero-day honeyroutes on Node 1 could continue scanning Node 2 without friction.
+  - *Root Cause Dissection*: Multi-node clusters (primary edge node, secondary nodes, outposts) operate independently at the edge; an attacker quarantined or discovering zero-day honeyroutes on one node could continue scanning peer nodes without friction.
   - *Architectural & Mathematical Resolution*: Engineered `MeshSyncEngine` over raw TCP with bidirectional envelope synchronization (`MeshSyncEnvelope`). Automatically exports and ingests active `QuarantineRecord`s, `XdpWireShield` LPM ban rules, and promoted `ThreatHarvester` zero-day honeyroute paths.
   - *Adversarial Authentication & Protection*: Signed with RFC 2104 HMAC-SHA256, strictly validated within a constant-time $\pm 60\text{s}$ replay window. Enforces mathematical protection for loopback, RFC 1918 private subnets, and operator `trusted_cidrs` against peer poisoning or misconfigured self-lockout.
   - *Empirical Verification*: Verified by `tests/adversarial_mesh_sync_and_hot_tls_tests.rs` asserting bidirectional TCP synchronization, forged signature rejection, and trusted IP containment.
