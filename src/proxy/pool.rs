@@ -6,7 +6,7 @@
 //! response-smuggled upstream sockets are never reused.
 
 use futures_util::FutureExt;
-use hyper::body::Incoming;
+use super::BoxedBody;
 use hyper::client::conn::http1::SendRequest;
 use hyper_util::rt::TokioIo;
 use parking_lot::Mutex;
@@ -24,7 +24,7 @@ const DEFAULT_MAX_IDLE_PER_HOST: usize = 64;
 const DEFAULT_MAX_IDLE_AGE: Duration = Duration::from_secs(30);
 
 struct PooledEntry {
-    sender: SendRequest<Incoming>,
+    sender: SendRequest<BoxedBody>,
     #[cfg(unix)]
     raw_fd: std::os::unix::io::RawFd,
     last_used: Instant,
@@ -32,7 +32,7 @@ struct PooledEntry {
 
 /// Active upstream connection lease returned by `UpstreamConnectionPool`.
 pub struct UpstreamLease {
-    pub sender: SendRequest<Incoming>,
+    pub sender: SendRequest<BoxedBody>,
     #[cfg(unix)]
     pub raw_fd: std::os::unix::io::RawFd,
     pub reused: bool,

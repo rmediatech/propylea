@@ -26,7 +26,7 @@ use tracing::{error, info};
 
 #[allow(clippy::too_many_arguments)]
 pub(super) async fn forward_http_request(
-    mut req: Request<hyper::body::Incoming>,
+    mut req: Request<BoxedBody>,
     client_ip: IpAddr,
     target: UpstreamTarget,
     state: ProxyState,
@@ -67,7 +67,7 @@ pub(super) async fn forward_http_request(
 #[cfg(feature = "hedged-racing")]
 #[allow(clippy::too_many_arguments)]
 async fn forward_http_request_hedged(
-    req: Request<hyper::body::Incoming>,
+    req: Request<BoxedBody>,
     client_ip: IpAddr,
     racer: Arc<hippodrome::HippodromeHttpRacer>,
     state: ProxyState,
@@ -167,7 +167,7 @@ async fn forward_http_request_hedged(
 
 #[allow(clippy::too_many_arguments)]
 async fn forward_http_request_direct(
-    req: Request<hyper::body::Incoming>,
+    req: Request<BoxedBody>,
     client_ip: IpAddr,
     addr: SocketAddr,
     state: ProxyState,

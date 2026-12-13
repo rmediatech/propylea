@@ -1,5 +1,6 @@
 //! # Sovereign Reverse Proxy & Streaming Engine (`proxy/mod.rs`)
 
+mod body_inspect;
 mod forward;
 pub mod pool;
 pub mod splice;
@@ -342,6 +343,16 @@ pub async fn handle_proxy_request_with_tls(
         )
         .await;
     }
+
+    let bypass_body = is_sibling_attested || state.defense.is_trusted(client_ip);
+    let req = match body_inspect::inspect_or_passthrough(req, state.security.enable_defense, bypass_body).await {
+        Ok(r) => r,
+        Err(mut resp) => {
+            state.governor.record_threat();
+            inject_response_security_headers(&mut resp, &state.security);
+            return Ok(resp);
+        }
+    };
 
     forward_http_request(
         req, client_ip, target, state, timer, method, full_path, user_agent,
