@@ -1,15 +1,14 @@
 # 🏛️ Propylea
 
 <p align="center">
-  <a href="https://github.com/rmediatech/propylea/actions/workflows/ci.yml"><img src="https://github.com/rmediatech/propylea/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <a href="https://rmediatech.com"><img src="https://img.shields.io/badge/lineage-4E428019A109578B-00e5ff.svg" alt="Sovereign Lineage: 4E428019A109578B" /></a>
   <img src="https://img.shields.io/badge/Language-Pure%20Rust%202021-orange.svg" alt="Pure Rust" />
   <img src="https://img.shields.io/badge/Crucible%20Tests-66%2F66%20Passed-brightgreen.svg" alt="Crucible Tests" />
   <img src="https://img.shields.io/badge/Memory%20Footprint-%3C%2015%20MB-blue.svg" alt="Memory" />
   <img src="https://img.shields.io/badge/Decoy%20Trap-%3C%2015%20ns-yellow.svg" alt="Decoy Trap" />
-  <a href="https://github.com/rmediatech/propylea/releases/tag/v0.9.0"><img src="https://img.shields.io/badge/Release-v0.9.0-green.svg" alt="Release" /></a>
+  <a href="https://github.com/rmediatech/propylea/releases/tag/v0.9.1"><img src="https://img.shields.io/badge/Release-v0.9.1-green.svg" alt="Release" /></a>
   <img src="https://img.shields.io/badge/Platform-Linux%20%7C%20Windows-blue.svg" alt="Platform: Linux | Windows" />
-  <img src="https://img.shields.io/badge/Arch-x86__64%20%7C%20aarch64-blueviolet.svg" alt="Arch: x86_64 | aarch64" />
+  <img src="https://img.shields.io/badge/Arch-x86__64-blueviolet.svg" alt="Arch: x86_64" />
   <img src="https://img.shields.io/badge/License-MIT%20OR%20Apache--2.0-blueviolet.svg" alt="License" />
 </p>
 
